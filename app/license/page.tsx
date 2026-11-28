@@ -1,0 +1,3 @@
+import Link from "next/link";
+export const metadata={title:"License"};
+export default function LicensePage(){return <main className="document-page wrap"><Link href="/" className="brand"><span className="brand-mark">D</span> DECKLUMA</Link><p className="eyebrow">INFORMATION</p><h1>Template license</h1><p>This page is a draft policy placeholder. Before commercial sales, replace it with a lawyer-reviewed license that clearly states personal, commercial, client-work, redistribution and seat limits.</p><p>No template may be resold, redistributed or repackaged as a competing template product unless a final written license expressly permits it.</p><Link href="/">← Back to storefront</Link></main>;}

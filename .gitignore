@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.env
+.env.local
+.DS_Store
+*.log
+__pycache__/
+.venv/
+assets/templates/*.pptx
+assets/pdf-previews/*.pdf

@@ -4,6 +4,7 @@ import "./globals.css";
 const siteUrl = process.env.APP_URL || "https://deckluma-github.vercel.app";
 
 export const metadata: Metadata = {
+  verification: { google: "googleae408a17cd9fd496.html" },
   metadataBase: new URL(siteUrl),
   title: {
     default: "DECKLUMA — Premium Presentation Templates",

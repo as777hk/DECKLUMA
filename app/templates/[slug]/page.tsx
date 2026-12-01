@@ -23,7 +23,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       title: `${product.name} | DECKLUMA`,
       description: product.description,
+      url: `https://deckluma-marketplace.vercel.app/templates/${product.slug}`,
       type: "website",
+    },
+    twitter: {
+      card: "summary",
+      title: `${product.name} | DECKLUMA`,
+      description: product.description,
     },
   };
 }

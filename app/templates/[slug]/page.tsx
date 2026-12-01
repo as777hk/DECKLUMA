@@ -44,7 +44,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div className="detail-preview">
           <div className="detail-slide" style={{ ["--accent" as string]: p.accent }}>
             <small>DECKLUMA / PRESENTATION SYSTEM</small>
-            <h1>{p.name}</h1>
+            <h2>{p.name}</h2>
             <div className="slide-line"/><div className="slide-line short"/>
             <div className="slide-chart"><i/><i/><i/><i/><i/></div>
             <span>01 — 53</span>

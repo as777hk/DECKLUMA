@@ -39,8 +39,43 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const product = products.find((item) => item.slug === slug);
   if (!product) notFound();
   const p = product;
+  const pageUrl = `https://deckluma-marketplace.vercel.app/templates/${p.slug}`;
+  const collectionSlugs: Record<(typeof products)[number]["category"], string> = {
+    Business: "business-presentation-templates",
+    "Pitch Deck": "startup-pitch-deck-templates",
+    Technology: "technology-presentation-templates",
+    Finance: "finance-presentation-templates",
+    Marketing: "marketing-presentation-templates",
+  };
+  const collectionUrl = `https://deckluma-marketplace.vercel.app/collections/${collectionSlugs[p.category]}`;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        name: p.name,
+        description: p.description,
+        category: p.category,
+        sku: p.slug,
+        brand: { "@type": "Brand", name: "Deckluma" },
+        url: pageUrl,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://deckluma-marketplace.vercel.app" },
+          { "@type": "ListItem", position: 2, name: "Collections", item: collectionUrl },
+          { "@type": "ListItem", position: 3, name: p.name, item: pageUrl },
+        ],
+      },
+    ],
+  };
   return (
     <main className="detail-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      />
       <header className="nav wrap">
         <Link href="/" className="brand"><span className="brand-mark">D</span> DECKLUMA</Link>
         <nav><Link href="/templates">Templates</Link><Link href="/account">Account</Link></nav>
@@ -58,6 +93,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
         <div className="detail-copy">
           <p className="eyebrow">{p.category} COLLECTION</p>
+          <p><Link className="text-link" href={`/collections/${collectionSlugs[p.category]}`}>Explore all {p.category} presentation templates ↗</Link></p>
           <h1>{p.name}</h1>
           <p>{p.description}</p>
           <div className="detail-price">{"$"}{p.price}<small> USD · one-time purchase concept</small></div>

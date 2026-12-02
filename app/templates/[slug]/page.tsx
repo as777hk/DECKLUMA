@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { products } from "@/lib/products";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
@@ -71,19 +72,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     ],
   };
   return (
-    <main className="detail-page">
+    <main className="dl-product-detail-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
-      <header className="nav wrap">
-        <Link href="/" className="brand"><span className="brand-mark">D</span> DECKLUMA</Link>
-        <nav><Link href="/templates">Templates</Link><Link href="/account">Account</Link></nav>
-        <Link href="/">Back to store ↗</Link>
-      </header>
-      <section className="detail wrap">
-        <div className="detail-preview">
-          <div className="detail-slide" style={{ ["--accent" as string]: p.accent }}>
+      <SiteHeader active="shop"/>
+      <section className="dl-product-detail-grid">
+        <div className="dl-product-detail-preview">
+          <div className="dl-product-detail-slide" style={{ ["--accent" as string]: p.accent }}>
             <small>DECKLUMA / PRESENTATION SYSTEM</small>
             <h2>{p.name}</h2>
             <div className="slide-line"/><div className="slide-line short"/>
@@ -91,7 +88,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <span>01 — 53</span>
           </div>
         </div>
-        <div className="detail-copy">
+        <div className="dl-product-detail-copy">
           <p className="eyebrow">{p.category} COLLECTION</p>
           <p><Link className="text-link" href={`/collections/${collectionSlugs[p.category]}`}>Explore all {p.category} presentation templates ↗</Link></p>
           <h1>{p.name}</h1>
@@ -108,6 +105,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <Link className="text-link" href="/templates">← Browse all templates</Link>
         </div>
       </section>
+      <SiteFooter/>
     </main>
   );
 }

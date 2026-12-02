@@ -308,7 +308,7 @@ export default async function CollectionPage({
                 <div className={index % 3 === 1 ? "dl-collection-slide dark" : "dl-collection-slide"} style={{ ["--accent" as string]: product.accent }}>
                   <small>DECKLUMA / PRESENTATION SYSTEM</small>
                   <h3>{product.name}</h3>
-                  <div className="dl-collection-slide-line" /><div className="slide-line short" />
+                  <div className="dl-collection-slide-line" /><div className="dl-collection-slide-line short" />
                   <div className="dl-collection-slide-chart"><i /><i /><i /><i /><i /></div>
                 </div>
               </Link>
@@ -322,7 +322,7 @@ export default async function CollectionPage({
         </div>
       </section>
 
-      <section className="wrap section">
+      <section className="dl-collection-detail-section">
         <h2>{collection.planningTitle}</h2>
         <p>{collection.planningCopy}</p>
         <ul>
@@ -330,7 +330,7 @@ export default async function CollectionPage({
         </ul>
       </section>
 
-      <section className="wrap section">
+      <section className="dl-collection-detail-section">
         <h2>Frequently asked questions</h2>
         <div className="dl-collection-faq-list">
           {collection.faqs.map((faq) => (

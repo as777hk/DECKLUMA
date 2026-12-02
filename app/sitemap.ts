@@ -37,5 +37,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    ...[
+      "business-presentation-templates",
+      "startup-pitch-deck-templates",
+      "technology-presentation-templates",
+      "finance-presentation-templates",
+      "marketing-presentation-templates",
+    ].map((slug) => ({
+      url: `${siteUrl}/collections/${slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
   ];
 }

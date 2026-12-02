@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { products } from "@/lib/products";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 const siteUrl = "https://deckluma-marketplace.vercel.app";
 
@@ -280,46 +281,42 @@ export default async function CollectionPage({
   };
 
   return (
-    <main className="detail-page">
+    <main className="dl-collection-detail-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <header className="nav wrap">
-        <Link href="/" className="brand"><span className="brand-mark">D</span> DECKLUMA</Link>
-        <nav><Link href="/templates">Templates</Link><Link href="/account">Account</Link></nav>
-        <Link href="/">Back to store ↗</Link>
-      </header>
+      <SiteHeader active="collections"/>
 
-      <section className="wrap" style={{ paddingTop: "56px", paddingBottom: "28px" }}>
+      <section className="dl-collection-detail-hero">
         <p className="eyebrow">DECKLUMA COLLECTION / {collection.category.toUpperCase()}</p>
         <h1>{collection.title}</h1>
         <p className="hero-description">{collection.intro}</p>
         <p>{collection.audience}</p>
       </section>
 
-      <section className="wrap section">
+      <section className="dl-collection-detail-section">
         <div className="section-heading">
           <div><p className="eyebrow">EDITABLE PRESENTATION SYSTEMS</p><h2>Explore this collection.</h2></div>
           <p>{items.length} presentation templates · 16:9 widescreen · 53 slides each</p>
         </div>
-        <div className="product-grid">
+        <div className="dl-collection-products-grid">
           {items.map((product, index) => (
-            <article className="product-card" key={product.slug}>
-              <Link href={`/templates/${product.slug}`} className="product-cover" style={{ background: index % 2 ? "#E8E3DA" : "#E4DED2" }}>
-                <span className="cover-tag">{product.category}</span>
-                <div className={index % 3 === 1 ? "slide-art dark" : "slide-art"} style={{ ["--accent" as string]: product.accent }}>
+            <article className="dl-collection-card" key={product.slug}>
+              <Link href={`/templates/${product.slug}`} className="dl-collection-card-visual" style={{ background: index % 2 ? "#E8E3DA" : "#E4DED2" }}>
+                <span className="dl-collection-card-tag">{product.category}</span>
+                <div className={index % 3 === 1 ? "dl-collection-slide dark" : "dl-collection-slide"} style={{ ["--accent" as string]: product.accent }}>
                   <small>DECKLUMA / PRESENTATION SYSTEM</small>
                   <h3>{product.name}</h3>
-                  <div className="slide-line" /><div className="slide-line short" />
-                  <div className="slide-chart"><i /><i /><i /><i /><i /></div>
+                  <div className="dl-collection-slide-line" /><div className="slide-line short" />
+                  <div className="dl-collection-slide-chart"><i /><i /><i /><i /><i /></div>
                 </div>
               </Link>
-              <div className="product-info">
+              <div className="dl-collection-card-info">
                 <div><h3><Link href={`/templates/${product.slug}`}>{product.name}</Link></h3><p>{product.slides} slides · 16:9</p></div>
                 <strong>${product.price}</strong>
               </div>
-              <div className="product-foot"><Link href={`/templates/${product.slug}`}>View details ↗</Link></div>
+              <div className="dl-collection-card-foot"><Link href={`/templates/${product.slug}`}>View details ↗</Link></div>
             </article>
           ))}
         </div>
@@ -335,7 +332,7 @@ export default async function CollectionPage({
 
       <section className="wrap section">
         <h2>Frequently asked questions</h2>
-        <div className="faq-list">
+        <div className="dl-collection-faq-list">
           {collection.faqs.map((faq) => (
             <article key={faq.question}>
               <h3>{faq.question}</h3>
@@ -346,6 +343,7 @@ export default async function CollectionPage({
         <p className="fineprint">Storefront preview only. Checkout and template downloads are not yet enabled on this site.</p>
         <Link className="text-link" href="/templates">Browse all presentation templates ↗</Link>
       </section>
+      <SiteFooter/>
     </main>
   );
 }

@@ -53,7 +53,7 @@ export function SiteFooter() {
         </div>
         <div className="dl-page-footer-col"><span>EXPLORE</span><Link href="/templates">All templates</Link><Link href="/collections">Collections</Link><Link href="/about">Our studio</Link></div>
         <div className="dl-page-footer-col"><span>SUPPORT</span><Link href="/faq">Frequently asked questions</Link><Link href="/account">Customer account</Link><Link href="/license">Template license</Link></div>
-        <div className="dl-page-footer-col"><span>INFORMATION</span><Link href="/terms">Terms of use</Link><a href="mailto:studio@deckluma.example">Contact the studio</a></div>
+        <div className="dl-page-footer-col"><span>INFORMATION</span><Link href="/terms">Terms of use</Link><Link href="/faq">Support & questions</Link></div>
       </div>
       <div className="dl-page-footer-bottom"><span>© 2026 DECKLUMA STUDIO</span><span>BUILT FOR IDEAS THAT MOVE THINGS FORWARD.</span><span>ISSUE 001 / 2026</span></div>
     </footer>

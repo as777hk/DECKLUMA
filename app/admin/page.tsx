@@ -1,4 +1,20 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import {products} from "@/lib/products";
-export const metadata={title:"Studio dashboard"};
-export default function AdminPage(){return <main className="dashboard wrap"><header className="nav"><Link href="/" className="brand"><span className="brand-mark">D</span> DECKLUMA STUDIO</Link><Link href="/">View storefront ↗</Link></header><p className="eyebrow">STUDIO / OVERVIEW</p><h1>Marketplace workspace</h1><p className="muted">Administrative interface preview. Add authentication and server-side role authorization before production use.</p><div className="stats"><div><small>CATALOGUE PRODUCTS</small><strong>{products.length}</strong></div><div><small>COLLECTIONS</small><strong>05</strong></div><div><small>SLIDES IN LAUNCH SET</small><strong>795</strong></div></div><h2>Launch product catalogue</h2><div className="admin-list">{products.map(p=><div key={p.slug}><span>{p.name}<small>{p.category}</small></span><strong>{p.slides} slides</strong></div>)}</div></main>;}
+import { ArrowUpRight } from "lucide-react";
+import { products } from "@/lib/products";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+
+export const metadata: Metadata = {
+  title: "Studio Dashboard Preview",
+  robots: { index: false, follow: false },
+};
+
+export default function AdminPage() {
+  return (
+    <main className="dl-admin-page">
+      <SiteHeader/>
+      <section className="dl-admin-wrap"><span className="dl-page-eyebrow">DECKLUMA STUDIO / WORKSPACE PREVIEW</span><div className="dl-admin-heading"><div><h1>Studio<br/><em>overview.</em></h1><p>Catalogue snapshot for the current storefront build.</p></div><span className="dl-admin-status">PREVIEW MODE / NO LIVE ORDER DATA</span></div><div className="dl-admin-stats"><div><span>CATALOGUE PRODUCTS</span><strong>{products.length.toString().padStart(2,"0")}</strong></div><div><span>COLLECTIONS</span><strong>05</strong></div><div><span>SLIDES IN LAUNCH SET</span><strong>795</strong></div></div><div className="dl-admin-table-head"><h2>Current catalogue</h2><Link href="/templates">View public shop <ArrowUpRight size={14}/></Link></div><div className="dl-admin-list">{products.map((product,index)=><div key={product.slug}><span className="dl-admin-index">{String(index+1).padStart(2,"0")}</span><div><strong>{product.name}</strong><small>{product.category}</small></div><span>{product.slides} slides</span><b>${product.price}</b></div>)}</div><p className="dl-admin-warning">This dashboard is a visual preview only. It is not protected by authentication or role-based access. Do not use it to manage production data until server-side authorization is implemented.</p></section>
+      <SiteFooter/>
+    </main>
+  );
+}

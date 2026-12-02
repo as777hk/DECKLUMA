@@ -23,7 +23,7 @@ const sections = [
   { label: "LICENSE & SUPPORT", items: [
     ["Can I use a template for client or commercial work?", "The final permitted uses will be defined in the published license. The current license page is marked as a draft, so please do not rely on it as a final commercial agreement."],
     ["Can I resell or redistribute a template?", "Do not resell, redistribute or repackage a Deckluma template as a competing template product unless the final written license expressly allows it."],
-    ["How can I contact Deckluma?", "Use the contact link in the footer to reach the studio. The email address shown there is a placeholder and must be replaced with the official support address before public launch."],
+    ["How can I contact Deckluma?", "Official support contact details will be published with the checkout launch. Until then, review the FAQ, license and terms pages for current storefront information."],
   ]},
 ];
 
@@ -41,7 +41,7 @@ export default function FAQPage() {
             ))}</div>
           </div>
         ))}
-        <div className="dl-faq-note"><span>STILL HAVE A QUESTION?</span><p>Reach out to the studio for clarification before relying on any draft policy or making a purchase decision.</p><a href="mailto:studio@deckluma.example">Contact the studio <ArrowUpRight size={14}/></a></div>
+        <div className="dl-faq-note"><span>BEFORE YOU PURCHASE</span><p>The current site is a storefront preview. Final support details, license terms and purchase delivery information will be published before checkout is enabled.</p><Link href="/license">Review the draft license <ArrowUpRight size={14}/></Link></div>
       </section>
       <section className="dl-faq-bottom"><h2>Ready to find your<br/><em>presentation format?</em></h2><Link href="/templates" className="dl-page-button">Explore the catalogue <ArrowUpRight size={15}/></Link></section>
       <SiteFooter/>

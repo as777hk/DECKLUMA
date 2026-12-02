@@ -1,21 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
-  description: "Read Deckluma's current storefront terms and important information about the presentation-template preview experience.",
+  description: "Read current Deckluma storefront information and important terms for the presentation-template preview.",
   alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {
   return (
-    <main className="document-page wrap">
-      <Link href="/" className="brand"><span className="brand-mark">D</span> DECKLUMA</Link>
-      <p className="eyebrow">INFORMATION</p>
-      <h1>Terms of use</h1>
-      <p>This is starter text, not final legal advice or a complete commercial agreement. Add the legal entity, governing law, digital delivery rules, refund policy, privacy notice and dispute process before launch.</p>
-      <p>Do not enable checkout until final terms and the payment provider's product/category approval are confirmed.</p>
-      <Link href="/">← Back to storefront</Link>
-    </main>
+    <main className="dl-document-page"><SiteHeader/><section className="dl-document-layout"><span className="dl-page-eyebrow">INFORMATION / 02</span><h1>Terms of<br/><em>use.</em></h1><p className="dl-document-lead">The current storefront is a product preview. These notes are not a final purchase agreement.</p><div className="dl-document-notice">STARTER TEXT — NOT LEGAL ADVICE</div><h2>Current site status</h2><p>The Deckluma storefront currently displays presentation product concepts and catalogue information. Payment checkout, order processing and secure file delivery are not enabled.</p><h2>Final terms required before sales</h2><p>Before launch, publish the legal entity, governing law, digital delivery rules, refund policy, privacy notice, customer support process and dispute procedure.</p><h2>Purchases and downloads</h2><p>No payment is collected and no template download is issued through the current preview site. Do not enable checkout until the final terms and payment provider requirements are confirmed.</p><Link href="/faq">Read the frequently asked questions ↗</Link></section><SiteFooter/></main>
   );
 }

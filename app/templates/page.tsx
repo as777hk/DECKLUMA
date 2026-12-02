@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import Storefront from "@/components/Storefront";
+import CataloguePage from "@/components/CataloguePage";
 
 export const metadata: Metadata = {
-  title: "Presentation Templates",
-  description: "Browse Deckluma's editable PowerPoint presentation systems for business, pitch decks, technology, finance and marketing.",
+  title: "Presentation Template Catalogue",
+  description: "Browse all Deckluma editable PowerPoint presentation systems. Filter business, pitch deck, technology, finance and marketing templates.",
   alternates: { canonical: "/templates" },
 };
 
 export default function TemplatesPage() {
-  return <Storefront />;
+  return <CataloguePage />;
 }

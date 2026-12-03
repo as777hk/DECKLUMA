@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Storefront from "@/components/Storefront";
 
 export const metadata: Metadata = {
-  title: "Editable PowerPoint Templates",
-  description: "Thoughtful presentation systems for sharper stories, clearer thinking and work that deserves to be remembered.",
+  title: "Motion-Led Presentation Systems",
+  description: "25 distinctive presentation concepts across six creative disciplines. Find your visual language and present with intent.",
   alternates: { canonical: "/" },
 };
 

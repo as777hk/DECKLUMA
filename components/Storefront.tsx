@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, ArrowRight, MoveUpRight } from "lucide-react";
+import { ArrowUpRight, ArrowRight, MoveUpRight } from "lucide-react";
 import { collections, products } from "@/lib/products";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import DeckShowcase from "@/components/DeckShowcase";

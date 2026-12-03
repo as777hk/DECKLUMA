@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import CataloguePage from "@/components/CataloguePage";
 
 export const metadata: Metadata = {
-  title: "Presentation Template Catalogue",
-  description: "Browse all Deckluma editable PowerPoint presentation systems. Filter business, pitch deck, technology, finance and marketing templates.",
+  title: "The 25-Deck Presentation Library",
+  description: "Browse 25 motion-led presentation concepts across six disciplines. Filter by category, format and price, then inspect each deck.",
   alternates: { canonical: "/templates" },
 };
 

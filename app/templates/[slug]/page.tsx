@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { products } from "@/lib/products";
+import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
+import { products, getCollectionSlug } from "@/lib/products";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import DeckShowcase from "@/components/DeckShowcase";
+import ProductOffer from "@/components/ProductOffer";
+
+const siteUrl = "https://deckluma-marketplace.vercel.app";
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
@@ -11,27 +16,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const product = products.find((item) => item.slug === slug);
-  if (!product) {
-    return {
-      title: "Template Not Found",
-      robots: { index: false, follow: true },
-    };
-  }
+  if (!product) return { title: "Deck Not Found", robots: { index: false, follow: true } };
   return {
     title: product.name,
     description: product.description,
     alternates: { canonical: `/templates/${product.slug}` },
-    openGraph: {
-      title: `${product.name} | DECKLUMA`,
-      description: product.description,
-      url: `https://deckluma-marketplace.vercel.app/templates/${product.slug}`,
-      type: "website",
-    },
-    twitter: {
-      card: "summary",
-      title: `${product.name} | DECKLUMA`,
-      description: product.description,
-    },
+    openGraph: { title: `${product.name} | DECKLUMA`, description: product.description, url: `${siteUrl}/templates/${product.slug}`, type: "website" },
+    twitter: { card: "summary", title: `${product.name} | DECKLUMA`, description: product.description },
   };
 }
 
@@ -40,71 +31,39 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const product = products.find((item) => item.slug === slug);
   if (!product) notFound();
   const p = product;
-  const pageUrl = `https://deckluma-marketplace.vercel.app/templates/${p.slug}`;
-  const collectionSlugs: Record<(typeof products)[number]["category"], string> = {
-    Business: "business-presentation-templates",
-    "Pitch Deck": "startup-pitch-deck-templates",
-    Technology: "technology-presentation-templates",
-    Finance: "finance-presentation-templates",
-    Marketing: "marketing-presentation-templates",
-  };
-  const collectionUrl = `https://deckluma-marketplace.vercel.app/collections/${collectionSlugs[p.category]}`;
+  const collectionUrl = `${siteUrl}/collections/${getCollectionSlug(p.category)}`;
+  const pageUrl = `${siteUrl}/templates/${p.slug}`;
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Product",
-        name: p.name,
-        description: p.description,
-        category: p.category,
-        sku: p.slug,
-        brand: { "@type": "Brand", name: "Deckluma" },
-        url: pageUrl,
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://deckluma-marketplace.vercel.app" },
-          { "@type": "ListItem", position: 2, name: "Collections", item: collectionUrl },
-          { "@type": "ListItem", position: 3, name: p.name, item: pageUrl },
-        ],
-      },
-    ],
+      { "@type": "Product", name: p.name, description: p.description, category: p.category, sku: p.slug, brand: { "@type": "Brand", name: "Deckluma" }, url: pageUrl, offers: { "@type": "Offer", priceCurrency: "USD", price: p.price, availability: "https://schema.org/PreOrder", url: pageUrl } },
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+        { "@type": "ListItem", position: 2, name: p.category, item: collectionUrl },
+        { "@type": "ListItem", position: 3, name: p.name, item: pageUrl }
+      ]}
+    ]
   };
+  const related = products.filter((item) => item.category === p.category && item.slug !== p.slug).slice(0,3);
+
   return (
-    <main className="dl-product-detail-page">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
-      />
+    <main className="dl-site-shell">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g,"\\u003c") }}/>
       <SiteHeader active="shop"/>
-      <section className="dl-product-detail-grid">
-        <div className="dl-product-detail-preview">
-          <div className="dl-product-detail-slide" style={{ ["--accent" as string]: p.accent }}>
-            <small>DECKLUMA / PRESENTATION SYSTEM</small>
-            <h2>{p.name}</h2>
-            <div className="slide-line"/><div className="slide-line short"/>
-            <div className="slide-chart"><i/><i/><i/><i/><i/></div>
-            <span>01 — 53</span>
-          </div>
-        </div>
+      <div className="dl-product-breadcrumb"><Link href="/templates"><ArrowLeft size={14}/> All decks</Link><span>/</span><Link href={`/collections/${getCollectionSlug(p.category)}`}>{p.category}</Link><span>/</span><b>{p.name}</b></div>
+      <section className="dl-product-detail">
+        <div className="dl-product-preview-area"><div className="dl-preview-topline"><span>LIVE SLIDE INSPECTOR</span><span>16:9 / 4 SCENES</span></div><DeckShowcase deck={p} autoPlay showFilmstrip/><div className="dl-preview-foot"><span>VISUAL PREVIEW / {p.coverType.toUpperCase()}</span><span>DECK ID / {p.id.toUpperCase()}</span></div></div>
         <div className="dl-product-detail-copy">
-          <p className="eyebrow">{p.category} COLLECTION</p>
-          <p><Link className="text-link" href={`/collections/${collectionSlugs[p.category]}`}>Explore all {p.category} presentation templates ↗</Link></p>
-          <h1>{p.name}</h1>
-          <p>{p.description}</p>
-          <div className="detail-price">{"$"}{p.price}<small> USD · one-time purchase concept</small></div>
-          <ul>
-            <li>{p.slides} editable slides</li>
-            <li>16:9 widescreen format</li>
-            <li>PowerPoint source + PDF preview</li>
-            <li>Native text, shapes and diagram elements</li>
-          </ul>
-          <button className="button button-dark" disabled>Purchasing will be enabled after checkout setup</button>
-          <p className="fineprint">Storefront preview only. No payment is collected and no download is issued by this demo page.</p>
-          <Link className="text-link" href="/templates">← Browse all templates</Link>
+          <div className="dl-eyebrow"><i/> {p.category.toUpperCase()} / DECK {String(products.indexOf(p)+1).padStart(2,"0")}</div>
+          <h1>{p.name}</h1><p className="dl-product-description">{p.description}</p>
+          <div className="dl-product-specs"><div><span>SLIDE COUNT</span><strong>{p.slides}</strong></div><div><span>ASPECT RATIO</span><strong>16:9</strong></div><div><span>AVAILABLE FORMATS</span><strong>{p.formats.join(" / ")}</strong></div></div>
+          <ProductOffer product={p}/>
+          <div className="dl-product-includes"><span className="dl-offer-label">DESIGNED FOR</span><p><Check size={14}/> Investor and executive presentations</p><p><Check size={14}/> Product, strategy and performance storytelling</p><p><Check size={14}/> PowerPoint, Keynote or Slides workflows as listed above</p></div>
+          <p className="dl-product-disclaimer">The screen preview is a design concept. Downloadable presentation masters and live checkout are not yet enabled.</p>
         </div>
       </section>
+
+      {related.length>0 && <section className="dl-related-decks"><div className="dl-section-heading"><div><span className="dl-eyebrow">KEEP EXPLORING / {p.category.toUpperCase()}</span><h2>Related directions.</h2></div><Link href={`/collections/${getCollectionSlug(p.category)}`} className="dl-text-link">View this collection <ArrowUpRight size={15}/></Link></div><div className="dl-related-grid">{related.map((item)=><Link href={`/templates/${item.slug}`} key={item.slug}><span>{item.category.toUpperCase()} / {item.slides} SLIDES</span><strong>{item.name}</strong><small>${item.price} USD <ArrowUpRight size={13}/></small></Link>)}</div></section>}
       <SiteFooter/>
     </main>
   );

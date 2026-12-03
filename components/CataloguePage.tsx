@@ -54,7 +54,7 @@ export default function CataloguePage() {
             const originalIndex = products.findIndex((item)=>item.slug===product.slug);
             return <article className="dl-deck-card" key={product.slug}>
               <button type="button" className="dl-deck-card-preview" onClick={()=>setInspected(product)} aria-label={`Inspect ${product.name}`}>
-                <span className="dl-deck-card-number">{String(originalIndex+1).padStart(2,"0")}</span><DeckSlide deck={product} slide={0} compact/><span className="dl-deck-card-open"><ArrowUpRight size={16}/></span>
+                <span className="dl-deck-card-number">{String(originalIndex+1).padStart(2,"0")}</span>{view === "sheet" ? <div className="dl-contact-grid">{[0,1,2,3].map((scene) => <div key={scene}><DeckSlide deck={product} slide={scene} compact/></div>)}</div> : <DeckSlide deck={product} slide={0} compact/>}<span className="dl-deck-card-open"><ArrowUpRight size={16}/></span>
               </button>
               <div className="dl-deck-card-info"><div className="dl-deck-card-meta"><span>{product.category.toUpperCase()} / {product.slides} SLIDES</span><strong>${product.price} USD</strong></div><h3><Link href={`/templates/${product.slug}`}>{product.name}</Link></h3><p>{product.description}</p><div className="dl-deck-card-foot"><span>{product.formats.join(" / ")}</span><button type="button" onClick={()=>setInspected(product)}>Quick inspect <ArrowUpRight size={14}/></button></div></div>
             </article>;

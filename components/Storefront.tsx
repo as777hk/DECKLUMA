@@ -5,7 +5,7 @@ import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import DeckShowcase from "@/components/DeckShowcase";
 
 export default function Storefront() {
-  const featured = [products[0], products[6], products[9], products[21]];
+  const featured = [products[0], products[6], products[22], products[21]];
   return (
     <main className="dl-site-shell">
       <SiteHeader active="home"/>
@@ -50,8 +50,8 @@ export default function Storefront() {
       </section>
 
       <section className="dl-home-feature">
-        <div className="dl-home-feature-visual"><DeckShowcase deck={products[6]} autoPlay={false} compact showFilmstrip={false}/><span className="dl-feature-stamp">EDITOR'S<br/>SELECTION / 07</span></div>
-        <div className="dl-home-feature-copy"><span className="dl-eyebrow">02 / EDITOR'S SELECTION</span><p className="dl-feature-kicker">FOR THE NEXT BIG CONVERSATION</p><h2>A story is only<br/>powerful when<br/><em>it moves.</em></h2><p>Quantum, technology and strategy can be difficult to explain. Give the idea a visual system that helps people see how the pieces connect.</p><div className="dl-feature-meta"><span>{products[6].name.toUpperCase()}</span><strong>${products[6].price} USD</strong></div><Link href={`/templates/${products[6].slug}`} className="dl-primary-button">Explore this deck <ArrowUpRight size={16}/></Link></div>
+        <div className="dl-home-feature-visual"><DeckShowcase deck={products[22]} autoPlay={false} compact showFilmstrip={false}/><span className="dl-feature-stamp">EDITOR'S<br/>SELECTION / 07</span></div>
+        <div className="dl-home-feature-copy"><span className="dl-eyebrow">02 / EDITOR'S SELECTION</span><p className="dl-feature-kicker">FOR THE NEXT BIG CONVERSATION</p><h2>A story is only<br/>powerful when<br/><em>it moves.</em></h2><p>Frontier AI, technology and strategy can be difficult to explain. Give the idea a visual system that helps people see how the pieces connect.</p><div className="dl-feature-meta"><span>{products[22].name.toUpperCase()}</span><strong>${products[22].price} USD</strong></div><Link href={`/templates/${products[22].slug}`} className="dl-primary-button">Explore this deck <ArrowUpRight size={16}/></Link></div>
       </section>
 
       <section className="dl-home-picks">

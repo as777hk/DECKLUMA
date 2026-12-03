@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
-  description: "Read current Deckluma storefront information and important terms for the presentation-template preview.",
+  description: "Current Deckluma storefront status and draft terms for the presentation preview experience.",
   alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {
   return (
-    <main className="dl-document-page"><SiteHeader/><section className="dl-document-layout"><span className="dl-page-eyebrow">INFORMATION / 02</span><h1>Terms of<br/><em>use.</em></h1><p className="dl-document-lead">The current storefront is a product preview. These notes are not a final purchase agreement.</p><div className="dl-document-notice">STARTER TEXT — NOT LEGAL ADVICE</div><h2>Current site status</h2><p>The Deckluma storefront currently displays presentation product concepts and catalogue information. Payment checkout, order processing and secure file delivery are not enabled.</p><h2>Final terms required before sales</h2><p>Before launch, publish the legal entity, governing law, digital delivery rules, refund policy, privacy notice, customer support process and dispute procedure.</p><h2>Purchases and downloads</h2><p>No payment is collected and no template download is issued through the current preview site. Do not enable checkout until the final terms and payment provider requirements are confirmed.</p><Link href="/faq">Read the frequently asked questions ↗</Link></section><SiteFooter/></main>
+    <main className="dl-site-shell">
+      <SiteHeader/>
+      <section className="dl-info-hero"><span className="dl-eyebrow"><i/> INFORMATION / 02 — TERMS</span><h1>Clear terms.<br/><em>Better work.</em></h1><p>These notes describe the current preview experience. They are not a final purchase agreement or legal advice.</p><div><span>STOREFRONT PREVIEW</span><span>UPDATED / 2026</span></div></section>
+      <section className="dl-legal-content"><div className="dl-info-notice"><b>STARTER TEXT — FINAL TERMS REQUIRED BEFORE SALES</b><p>The site currently displays 25 deck concepts and preview renderings. Checkout and secure presentation-master delivery are not active.</p></div><h2>Product previews</h2><p>Product pages show illustrative slide scenes, metadata and indicative pricing based on the supplied reference. They do not represent final downloadable PPTX, Keynote or Google Slides files.</p><h2>Pricing and bag</h2><p>The bag stores selections locally in the current browser. Adding, removing or changing an item does not create an order or charge a payment method. Pricing and licensing descriptions remain subject to the final published agreement.</p><h2>Purchases and downloads</h2><p>No payment is collected and no source deck is delivered through the current preview site. A live payment provider, verified order processing and secure file delivery must be connected before the checkout process is activated.</p><h2>Final policies</h2><p>Before commercial launch, the legal entity, governing law, privacy notice, refund policy, digital delivery rules, support channels and dispute procedure must be published.</p><Link href="/faq" className="dl-text-link">Read the frequently asked questions <ArrowUpRight size={14}/></Link></section>
+      <SiteFooter/>
+    </main>
   );
 }

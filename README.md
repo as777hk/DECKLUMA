@@ -2,6 +2,11 @@
 
 **Present with intent.**
 
+## Live marketplace
+
+- **Website:** [Browse DeckLuma presentation templates](https://deckluma-marketplace.vercel.app/)
+- **Source:** [GitHub repository](https://github.com/as777hk/DECKLUMA)
+
 DECKLUMA is a Premium Minimalism presentation-template storefront and catalogue. The project includes a responsive marketplace interface, 15 seeded products across five collections, product detail pages, a lightweight browser cart, an admin UI preview, and a Python generator for editable PowerPoint decks.
 
 ## Collections

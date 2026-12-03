@@ -5,45 +5,39 @@ import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
-  description: "Answers about Deckluma presentation templates, editable PowerPoint files, file formats, licensing and current storefront availability.",
+  description: "Answers about the Deckluma 25-deck library, preview formats, price display and current storefront availability.",
   alternates: { canonical: "/faq" },
 };
 
 const sections = [
-  { label: "THE TEMPLATES", items: [
-    ["What is a Deckluma presentation system?", "A structured presentation starting point with a consistent visual direction. The catalogue currently describes each listed system as a 53-slide, 16:9 widescreen PowerPoint concept."],
-    ["Can I edit the slides?", "The products are intended to be editable PowerPoint systems. Before purchasing or using any file, review the final product listing and included file formats once downloads are enabled."],
-    ["Which presentation formats are available?", "The catalogue is currently presented around 16:9 widescreen PowerPoint systems. Individual product pages describe the intended source and preview formats."],
+  { label: "THE LIBRARY", items: [
+    ["How many presentation systems are in the library?", "The redesigned library replaces the previous catalogue with 25 deck concepts across six disciplines: Motion HUD, Pitch & Startup, Corporate & Finance, Strategy & Consulting, Creative & Brand, and Tech & SaaS."],
+    ["How many slides does each deck include?", "The reference catalogue lists deck sizes between 26 and 48 slides. Slide counts and supported formats are shown on each individual product page."],
+    ["Which formats are listed?", "Depending on the deck, the reference catalogue lists PowerPoint (PPTX), Keynote (KEY) and Google Slides (SLIDES). Check the individual product page for its format availability."],
+    ["Can I inspect the deck before choosing it?", "Yes. The catalogue includes a quick inspector with four visual preview scenes. Each product page also has a larger slide-preview area."],
   ]},
-  { label: "PURCHASE & DELIVERY", items: [
-    ["Can I purchase and download a template right now?", "Not yet. The current website is a storefront preview. Payment checkout, order processing and secure file downloads have not been connected, so no payment is collected and no download is issued at this time."],
-    ["Will I receive a PDF preview?", "The product descriptions refer to a PDF preview as part of the intended delivery. Final included files and delivery details will be confirmed when the purchase flow is launched."],
-    ["How can I access my purchased templates?", "The customer account page is currently a preview. Purchase history and secure downloads will be available after authentication and order fulfilment are implemented."],
+  { label: "PRICING & LICENSING", items: [
+    ["What are the listed prices?", "The current reference prices range from $38 to $59 USD per deck. The Studio / Commercial option is displayed at $30 above the Personal option. Final commercial terms still need to be published."],
+    ["What is the difference between Personal and Studio?", "The interface currently presents Personal for your own presentations and internal use, and Studio / Commercial for client work and commercial projects. These are draft descriptions until the final license is approved."],
+    ["Can I purchase and download a deck right now?", "Not yet. The site is currently a storefront and preview experience. Checkout, payment processing and secure master-file delivery have not been connected. Adding an item to your bag does not charge your card."],
   ]},
-  { label: "LICENSE & SUPPORT", items: [
-    ["Can I use a template for client or commercial work?", "The final permitted uses will be defined in the published license. The current license page is marked as a draft, so please do not rely on it as a final commercial agreement."],
-    ["Can I resell or redistribute a template?", "Do not resell, redistribute or repackage a Deckluma template as a competing template product unless the final written license expressly allows it."],
-    ["How can I contact Deckluma?", "Official support contact details will be published with the checkout launch. Until then, review the FAQ, license and terms pages for current storefront information."],
+  { label: "FILES & SUPPORT", items: [
+    ["Are the preview slides the finished PowerPoint masters?", "No. The site currently renders visual preview concepts for each deck. The source PPTX, Keynote and Google Slides master files still need to be created, quality-checked and securely delivered before sales launch."],
+    ["Will I be able to access my purchases from an account?", "The account area is still a preview. Authentication, order history and secure downloads will be added as part of the production commerce setup."],
+    ["Where can I read the current terms?", "The License and Terms pages are draft information pages, not a final legal agreement. They must be completed before checkout is enabled."],
   ]},
 ];
 
 export default function FAQPage() {
   return (
-    <main className="dl-faq-page">
-      <SiteHeader active="faq"/>
-      <section className="dl-faq-hero"><span className="dl-page-eyebrow">A FEW USEFUL DETAILS / HELP DESK</span><h1>Good to<br/><em>know.</em></h1><p>Clear answers about the Deckluma library, the files and what is currently available.</p><div className="dl-faq-index">QUESTIONS / ANSWERS <span>ISSUE 001</span></div></section>
-      <section className="dl-faq-content">
-        {sections.map((section, index) => (
-          <div className="dl-faq-group" key={section.label}>
-            <div className="dl-faq-group-label"><span>0{index + 1}</span><h2>{section.label}</h2></div>
-            <div className="dl-faq-items">{section.items.map(([question, answer]) => (
-              <details key={question}><summary>{question}<span>+</span></summary><p>{answer}</p></details>
-            ))}</div>
-          </div>
-        ))}
-        <div className="dl-faq-note"><span>BEFORE YOU PURCHASE</span><p>The current site is a storefront preview. Final support details, license terms and purchase delivery information will be published before checkout is enabled.</p><Link href="/license">Review the draft license <ArrowUpRight size={14}/></Link></div>
+    <main className="dl-site-shell">
+      <SiteHeader active=""/>
+      <section className="dl-info-hero"><span className="dl-eyebrow"><i/> HELP DESK / ISSUE 001</span><h1>Good to<br/><em>know.</em></h1><p>Clear answers about the Deckluma library, preview experience, pricing and what is currently available.</p><div><span>QUESTIONS / ANSWERS</span><span>25 DECK CONCEPTS / 06 DISCIPLINES</span></div></section>
+      <section className="dl-info-content">
+        {sections.map((section,index)=><div className="dl-info-group" key={section.label}><div className="dl-info-label"><span>0{index+1}</span><h2>{section.label}</h2></div><div className="dl-info-items">{section.items.map(([question,answer])=><details key={question}><summary>{question}<b>+</b></summary><p>{answer}</p></details>)}</div></div>)}
+        <div className="dl-info-notice"><b>BEFORE YOU PURCHASE</b><p>Deckluma is currently showing product concepts and preview renderings. The source presentation masters, final license and payment flow are not yet live.</p><Link href="/license">Review the draft licensing information <ArrowUpRight size={14}/></Link></div>
       </section>
-      <section className="dl-faq-bottom"><h2>Ready to find your<br/><em>presentation format?</em></h2><Link href="/templates" className="dl-page-button">Explore the catalogue <ArrowUpRight size={15}/></Link></section>
+      <section className="dl-collections-end"><div><span className="dl-eyebrow">YOUR NEXT DECK STARTS HERE</span><h2>Find a system<br/><em>for the story.</em></h2></div><Link href="/templates" className="dl-primary-button">Explore all 25 decks <ArrowUpRight size={15}/></Link></section>
       <SiteFooter/>
     </main>
   );
